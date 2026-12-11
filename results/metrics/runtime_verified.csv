@@ -1,0 +1,8 @@
+scene,views,method,initialization_seconds,training_seconds,total_seconds,initialization_log,training_log,status
+405841,100,COLMAP,405.84,2060.44,2466.28,405841_colmap_dense100_init.log,405841_colmap_dense100_30k.log,complete_recorded_stages
+405841,100,VGGT,85.59,,,405841_vggt_dense100_init.log,,training_incomplete_timing_resume_only_1294.40s
+405841,100,VGGT-Omega,,1974.58,,,405841_omega_dense100_30k/train_30k.log,initialization_missing
+405841,20,VGGT,35.56,2698.34,2733.90,init_logs/405841_vggt_sparse20.log,405841_vggt_sparse20_30k/train_30k.log,complete_recorded_stages
+405841,20,VGGT-Omega,33.03,2087.55,2120.58,init_logs/405841_omega_sparse20.log,405841_omega_sparse20_30k/train_30k.log,complete_recorded_stages
+405841,10,VGGT,,2502.86,,,405841_vggt_sparse10_30k/train_30k.log,initialization_missing
+405841,10,VGGT-Omega,,1865.63,,,405841_omega_sparse10_30k/train_30k.log,initialization_missing

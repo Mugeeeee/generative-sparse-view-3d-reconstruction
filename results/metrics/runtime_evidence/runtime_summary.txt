@@ -1,0 +1,77 @@
+
+===== 405841_colmap_dense100_30k.log =====
+Training complete. [14/11 02:31:05]
+	Command being timed: "/data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_colmap_dense100_best -m /data/guest/project4/outputs/405841_colmap_dense100_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 34:20.44
+	Exit status: 0
+
+===== 405841_colmap_dense100_init.log =====
+	Command being timed: "/data/guest/project4/envs/gs/bin/python convert.py -s /data/guest/project4/data/405841_colmap_dense100 --camera PINHOLE --colmap_executable /data/guest/project4/envs/colmap/bin/colmap"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:45.84
+	Exit status: 0
+
+===== 405841_omega_dense100_30k/train_30k.log =====
+Training complete. [14/11 14:18:09]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=0 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_omega_dense100 -m /data/guest/project4/outputs/405841_omega_dense100_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:54.58
+	Exit status: 0
+
+===== 405841_omega_sparse10_30k/render_30k.log =====
+
+
+===== 405841_omega_sparse10_30k/train_30k.log =====
+Training complete. [14/11 15:39:04]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=1 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_omega_sparse10 -m /data/guest/project4/outputs/405841_omega_sparse10_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:05.63
+	Exit status: 0
+
+===== 405841_omega_sparse20_30k/render_30k.log =====
+
+
+===== 405841_omega_sparse20_30k/train_30k.log =====
+Training complete. [15/11 00:50:00]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=1 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_omega_sparse20 -m /data/guest/project4/outputs/405841_omega_sparse20_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 34:47.55
+	Exit status: 0
+
+===== 405841_vggt_dense100_30k/resume_15000.log =====
+Training complete. [14/11 03:48:28]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=0 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_vggt_dense100 -m /data/guest/project4/outputs/405841_vggt_dense100_30k --eval --iterations 30000 --test_iterations 30000 --save_iterations 30000 --checkpoint_iterations 30000 --start_checkpoint /data/guest/project4/outputs/405841_vggt_dense100_30k/chkpnt15000.pth --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:34.40
+	Exit status: 0
+
+===== 405841_vggt_dense100_30k.log =====
+
+
+===== 405841_vggt_dense100_init.log =====
+	Command being timed: "/data/guest/project4/envs/vggt/bin/python demo_colmap_offline.py --scene_dir /data/guest/project4/data/405841_vggt_dense100 --conf_thres_value 1.0"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25.59
+	Exit status: 0
+
+===== 405841_vggt_sparse10_30k/render_30k.log =====
+
+
+===== 405841_vggt_sparse10_30k/train_30k.log =====
+Training complete. [14/11 15:49:41]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=0 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_vggt_sparse10 -m /data/guest/project4/outputs/405841_vggt_sparse10_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 41:42.86
+	Exit status: 0
+
+===== 405841_vggt_sparse20_30k/render_30k.log =====
+
+
+===== 405841_vggt_sparse20_30k/train_30k.log =====
+Training complete. [15/11 01:00:11]
+	Command being timed: "env CUDA_VISIBLE_DEVICES=0 /data/guest/project4/envs/gs/bin/python train.py -s /data/guest/project4/data/405841_vggt_sparse20 -m /data/guest/project4/outputs/405841_vggt_sparse20_30k --eval --iterations 30000 --test_iterations 1000 3000 7000 15000 30000 --save_iterations 7000 15000 30000 --checkpoint_iterations 7000 15000 30000 --disable_viewer"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:58.34
+	Exit status: 0
+
+===== init_logs/405841_omega_sparse20.log =====
+	Command being timed: "/data/guest/project4/envs/vggt/bin/python demo_colmap_omega_offline.py --scene_dir /data/guest/project4/data/405841_omega_sparse20 --conf_percentile 50 --max_points 100000"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.03
+	Exit status: 0
+
+===== init_logs/405841_vggt_sparse20.log =====
+	Command being timed: "/data/guest/project4/envs/vggt/bin/python demo_colmap_offline.py --scene_dir /data/guest/project4/data/405841_vggt_sparse20 --conf_thres_value 1.0"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.56
+	Exit status: 0

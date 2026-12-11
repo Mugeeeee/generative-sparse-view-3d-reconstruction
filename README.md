@@ -70,7 +70,38 @@ The older single-scene control and clean-run statistics remain in this repositor
 
 Higher PSNR and SSIM are better. Lower LPIPS is better.
 
+### Recorded runtime on Waymo-405841
+
+Times are seconds. Total is initialization plus 30k training, including the
+run's scheduled evaluation/checkpoint overhead but excluding downloads,
+data preparation and separate final rendering/metrics. Missing timings are
+marked `--`; a resume segment is not a complete training measurement.
+
+| Views | Initializer | Initialization | Training to 30k | Recorded total |
+|---:|---|---:|---:|---:|
+| 100 | COLMAP | 405.84 | 2060.44 | 2466.28 |
+| 100 | VGGT | 85.59 | -- | -- |
+| 100 | VGGT-Omega | -- | 1974.58 | -- |
+| 20 | VGGT | 35.56 | 2698.34 | 2733.90 |
+| 20 | VGGT-Omega | 33.03 | 2087.55 | 2120.58 |
+| 10 | VGGT | -- | 2502.86 | -- |
+| 10 | VGGT-Omega | -- | 1865.63 | -- |
+
+These are single-run observations, not controlled throughput benchmarks.
+See [verified runtime CSV](results/metrics/runtime_verified.csv) and
+[supplement provenance](docs/final_supplement.md).
+
 ## Qualitative Results
+
+### Matched full-versus-sparse views
+
+![Matched 100-view and 10-view comparison](results/figures/405841_full_vs_sparse_matched.png)
+
+![Matched 100-view, 20-view and 10-view comparison](results/figures/405841_views100_20_10_matched.png)
+
+The panels use identical original photographs. GT pixel arrays match across
+configurations, but camera geometry was estimated separately. Photos were
+withheld from direct Gaussian RGB supervision, not joint geometry inference.
 
 ### Sparse-view initialization comparison
 
