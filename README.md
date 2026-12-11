@@ -20,7 +20,7 @@ This project studies 3D scene reconstruction from sparse input images. We compar
 - COLMAP may fail or register very few cameras in extremely sparse settings.
 - VGGT and VGGT-Omega consistently initialize all sparse input views.
 - VGGT-Omega generally performs better than VGGT in our sparse-view experiments.
-- GeoQuery improves sparse-view novel-view rendering over an otherwise identical no-generation control.
+- In the shared-checkpoint ablation, GeoQuery improves rendering on Waymo-405841 and Re10k-1. On DL3DV-2, one round slightly improves LPIPS while PSNR decreases; its benefit is scene dependent.
 
 ## Selected Results
 
@@ -46,12 +46,27 @@ This project studies 3D scene reconstruction from sparse input images. We compar
 | VGGT | 17.4039 | 0.6227 | 0.4452 |
 | VGGT-Omega | 18.1735 | 0.6292 | 0.4304 |
 
-### GeoQuery ablation on the sparse 10-view setting
+### Final GeoQuery ablation: three scenes, shared checkpoints
 
-| Method | PSNR | SSIM | LPIPS |
-|---|---:|---:|---:|
-| No generation | 13.458 | 0.4577 | 0.554 |
-| GeoQuery, two refinement rounds | 15.315 | 0.5480 | 0.493 |
+All variants use 10 selected views (8 training and 2 held-out views) and finish at 7k steps. The control and first-round branches share a 3k checkpoint; the one-round and two-round branches share a 6k checkpoint. Refinement is scheduled at 3k and, for two rounds, 6k.
+
+| Scene | GeoQuery | PSNR | SSIM | LPIPS |
+|---|---|---:|---:|---:|
+| 405841 | 0 rounds | 13.173 | 0.4490 | 0.556 |
+| 405841 | 1 round | 13.843 | 0.5003 | 0.538 |
+| 405841 | 2 rounds | 14.577 | 0.5472 | 0.505 |
+| DL3DV-2 | 0 rounds | 11.421 | 0.4792 | 0.250 |
+| DL3DV-2 | 1 round | 11.042 | 0.4792 | 0.242 |
+| DL3DV-2 | 2 rounds | 11.002 | 0.4777 | 0.247 |
+| Re10k-1 | 0 rounds | 12.666 | 0.5487 | 0.192 |
+| Re10k-1 | 1 round | 12.963 | 0.5586 | 0.183 |
+| Re10k-1 | 2 rounds | 13.102 | 0.5620 | 0.183 |
+
+Source: [final ablation CSV](results/metrics/geoquery_three_scene_shared_checkpoint_ablation.csv). Original validation statistics are in `results/metrics/geoquery_stats/`.
+
+Protocol caveat: these runs share Gaussian checkpoints, not full optimizer or training state. Generated-view loaders are not restored across restarts, and refinement uses known validation camera poses. Omega geometry initialization also used all ten selected images before the photometric split. See [the audited protocol and reproduction commands](docs/geoquery_protocol.md) for details; these results should not be described as strict training-only novel-view evaluation or fully isolated causal gains from generation.
+
+The older single-scene control and clean-run statistics remain in this repository as preliminary experiments. They are separate runs and must not be combined with the final shared-checkpoint table above.
 
 Higher PSNR and SSIM are better. Lower LPIPS is better.
 
@@ -61,13 +76,15 @@ Higher PSNR and SSIM are better. Lower LPIPS is better.
 
 ![Sparse-view comparison](results/figures/405841_sparse10_comparison.png)
 
-### GeoQuery versus no-generation control
+### Final GeoQuery results
 
-![GeoQuery control comparison](results/figures/405841_control_vs_geoquery_clean.png)
+![Three-scene shared-checkpoint ablation](results/figures/geoquery_three_scene_shared_ablation.png)
 
-### GeoQuery refinement rounds
+![Waymo shared-checkpoint comparison](results/figures/405841_geoquery_shared_ablation_comparison.png)
 
-![GeoQuery refinement rounds](results/figures/405841_geoquery_clean_generation_rounds.png)
+![DL3DV shared-checkpoint comparison](results/figures/dl3dv2_geoquery_shared_ablation_comparison.png)
+
+![Re10k shared-checkpoint comparison](results/figures/re10k1_geoquery_shared_ablation_comparison.png)
 
 ## Repository Structure
 
@@ -77,7 +94,6 @@ Higher PSNR and SSIM are better. Lower LPIPS is better.
     │   └── vggt_omega/
     ├── patches/
     ├── scripts/
-    ├── configs/
     ├── environment/
     ├── datasets/
     ├── results/
@@ -161,6 +177,10 @@ Apply them from the root of the cloned GeoQuery repository:
     git apply /path/to/project/patches/geoquery_torch23_compat.patch
 
 ## Evaluation
+
+GeoQuery staged reproduction: [docs/geoquery_protocol.md](docs/geoquery_protocol.md).
+
+Installation notes and tested versions are in [environment/README.md](environment/README.md). The supplied shell scripts target Linux with NVIDIA CUDA GPUs.
 
 Detailed metrics are available under `results/metrics/`, including:
 
